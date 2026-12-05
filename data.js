@@ -6,11 +6,12 @@
 // To add a semester: add an entry to SEMESTERS and a matching list in COURSES_BY_SEMESTER.
 
 const SEMESTERS = [
-  { id: 9, label: "Semester IX" },
-  { id: 10, label: "Semester X" },
+  { id: 9, label: "Semester IX", status: "previous" },
+  { id: 10, label: "Semester X", status: "current" },
 ];
 
-const DEFAULT_SEMESTER = 10;
+// The current semester opens by default; earlier ones stay available as "previous".
+const DEFAULT_SEMESTER = SEMESTERS.find(s => s.status === "current").id;
 
 const COURSES_BY_SEMESTER = {
   // ---------- Semester IX ----------

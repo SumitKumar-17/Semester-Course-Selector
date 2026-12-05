@@ -46,7 +46,7 @@ document.getElementById("picksBody").addEventListener("click", (e) => {
 });
 
 const semesterSelect = document.getElementById("semesterSelect");
-semesterSelect.innerHTML = SEMESTERS.map(s => `<option value="${s.id}"${s.id === SEMESTER ? " selected" : ""}>${s.label}</option>`).join("");
+semesterSelect.innerHTML = SEMESTERS.map(s => `<option value="${s.id}"${s.id === SEMESTER ? " selected" : ""}>${s.label} (${s.status})</option>`).join("");
 semesterSelect.addEventListener("change", () => {
   try { localStorage.setItem("cs-semester", semesterSelect.value); } catch (e) { /* ignore */ }
   location.reload();
