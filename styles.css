@@ -151,6 +151,7 @@ html, body {
   flex-wrap: wrap;
 }
 
+.semester-select,
 #searchBox {
   background: var(--panel-alt);
   border: 1px solid var(--border);
@@ -163,6 +164,8 @@ html, body {
   outline: none;
   transition: border-color .15s ease;
 }
+.semester-select { width: auto; cursor: pointer; }
+.semester-select:focus,
 #searchBox:focus { border-color: var(--text-gold); }
 #searchBox::placeholder { color: var(--text-faint); }
 

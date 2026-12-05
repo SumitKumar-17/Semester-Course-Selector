@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sem IX Course Planner — CS</title>
+<title>Course Planner — CS</title>
 <script>
   // Set the theme before first paint (saved choice, else system preference)
   // so there's no flash of the wrong theme while styles.css loads.
@@ -23,11 +23,12 @@
   <div class="brand">
     <span class="brand-mark">CS</span>
     <div class="brand-text">
-      <h1>Semester IX Registration Ledger</h1>
+      <h1 id="pageTitle">Registration Ledger</h1>
       <p>Department of Computer Science — pick 3 electives + 1 course you TA</p>
     </div>
   </div>
   <div class="topbar-actions">
+    <select id="semesterSelect" class="semester-select" aria-label="Select semester"></select>
     <input type="search" id="searchBox" placeholder="Search code, title, or faculty…">
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme"></button>
     <a class="github-link" href="https://github.com/SumitKumar-17/Semester-Course-Selector" target="_blank" rel="noopener" title="View on GitHub" aria-label="View on GitHub">
