@@ -20,6 +20,7 @@ const Planner = (() => {
   ];
 
   let state = load();
+  applyLocked();
 
   // Not persisted — tracks a course mid-way through choosing which specific
   // slot option to reserve. Only set for multi-option courses.
@@ -39,6 +40,24 @@ const Planner = (() => {
       }
     } catch (e) { /* corrupt storage, start fresh */ }
     return { picks: { e1: null, e2: null, e3: null, ta: null }, taken: new Set(), flagged: new Set(), collapsed: new Set() };
+  }
+
+  function isLocked(code) {
+    const c = COURSES.find(x => x.code === code);
+    return !!(c && c.locked);
+  }
+
+  // Locked courses are always part of the plan: put each into the first empty
+  // pick slot (displacing Elective 1 if every slot is full) and never let them
+  // sit in Completed.
+  function applyLocked() {
+    for (const course of COURSES.filter(c => c.locked)) {
+      state.taken.delete(course.code);
+      if (PICK_SLOTS.some(({ key }) => state.picks[key] && state.picks[key].code === course.code)) continue;
+      const free = PICK_SLOTS.find(({ key }) => !state.picks[key]) || PICK_SLOTS[0];
+      state.picks[free.key] = { code: course.code, letter: slotOptions(course.slot)[0] };
+    }
+    save();
   }
 
   function save() {
@@ -135,6 +154,11 @@ const Planner = (() => {
 
     const label = PICK_SLOTS.find(p => p.key === slotKey).label;
 
+    if (current && current.code === code && isLocked(code)) {
+      Toast.show(`${code} is locked in — it can't be removed.`, "info");
+      return { needsChoice: false };
+    }
+
     if (current && current.code === code) {
       state.picks[slotKey] = null;
       pendingChoice = null;
@@ -186,6 +210,10 @@ const Planner = (() => {
 
   function removePick(slotKey) {
     const current = state.picks[slotKey];
+    if (current && isLocked(current.code)) {
+      Toast.show(`${current.code} is locked in — it can't be removed.`, "info");
+      return;
+    }
     state.picks[slotKey] = null;
     save();
     if (current) {
@@ -205,6 +233,8 @@ const Planner = (() => {
       state.taken.delete(code);
       save();
       Toast.show(`${code} is back in your catalogue.`, "info");
+    } else if (isLocked(code)) {
+      Toast.show(`${code} is locked in — it can't be marked completed.`, "info");
     } else {
       state.taken.add(code);
       unassignFromPicks(code);
@@ -257,7 +287,7 @@ const Planner = (() => {
     PICK_SLOTS,
     get state() { return state; },
     get pendingChoice() { return pendingChoice; },
-    courseByCode, groupKeyFor, groupPickBlocker, availableOptionsFor, allUsedLetters, rowStatus,
+    courseByCode, isLocked, groupKeyFor, groupPickBlocker, availableOptionsFor, allUsedLetters, rowStatus,
     togglePick, confirmChoice, cancelChoice, removePick,
     toggleTaken, toggleFlagged, toggleCollapsed,
     allGroupKeys, areAllCollapsed, collapseAll, expandAll,
