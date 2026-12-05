@@ -10,7 +10,7 @@
 // user confirmed via the chooser strip in the catalogue.
 
 const Planner = (() => {
-  const STORAGE_KEY = "cs-sem9-planner-v1";
+  const STORAGE_KEY = `cs-sem${SEMESTER}-planner-v1`;
 
   const PICK_SLOTS = [
     { key: "e1", label: "Elective 1" },

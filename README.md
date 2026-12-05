@@ -18,12 +18,12 @@ No install, no build step — just open `index.html` in a browser.
 
 ## Using it for your own subjects
 
-The course list lives in `data.js`, as a plain `COURSES` array. To reuse this
+The course lists live in `data.js`, in `COURSES_BY_SEMESTER` (one array per semester; Semester IX and X are included, switch with the dropdown in the top bar). Each semester's picks are saved separately. To reuse this
 for your own department/semester:
 
 1. Copy your subject list from your college ERP's course allocation page
    (subject code, name, faculty, L-T-P, credits, slot, room).
-2. Replace the entries in the `COURSES` array in `data.js` with your own,
+2. Replace the entries in a semester's array in `data.js` (or add a new semester to `SEMESTERS` and `COURSES_BY_SEMESTER`) with your own,
    following the same shape:
    ```js
    { code: "CS10003", name: "...", faculty: "...", ltp: "3-0-0", credits: 3, slot: "B31,B32,B33", room: "..." }
