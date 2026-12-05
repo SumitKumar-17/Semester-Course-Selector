@@ -154,7 +154,7 @@ const Render = (() => {
         <div class="course-main">
           <div>
             <span class="course-code">${course.code}</span><span class="course-name">${course.name}</span>${isMulti ? optionChips : ""}
-            ${statusBadge(info)}${flagBadge}
+            ${statusBadge(info)}${course.locked ? `<span class="row-badge badge-picked" title="Always part of your plan">locked</span>` : ""}${flagBadge}
           </div>
           <div class="course-meta">${course.faculty}${course.room ? " · " + course.room : ""}</div>
           ${chooserStrip}
@@ -224,7 +224,8 @@ const Render = (() => {
         <div class="pick-card ${filledClass} ${taClass}">
           <div class="pick-label">
             <span class="${isTa ? "tag-ta" : ""}">${label}</span>
-            ${course ? `<button class="remove-btn" data-action="remove" data-slot="${key}">remove</button>` : ""}
+            ${course && course.locked ? `<span class="row-badge badge-picked">locked</span>` : ""}
+            ${course && !course.locked ? `<button class="remove-btn" data-action="remove" data-slot="${key}">remove</button>` : ""}
           </div>
           <div class="pick-content">${inner}</div>
         </div>

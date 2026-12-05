@@ -3,6 +3,8 @@
 // The leading letter (before the digit) is the real scheduling slot — two courses with
 // B31/B32/B33 both live in "Slot B" and clash even though the digit (hours/week) differs.
 //
+// A course with `locked: true` is always in the plan: it is pre-picked and can't be removed or marked completed.
+//
 // To add a semester: add an entry to SEMESTERS and a matching list in COURSES_BY_SEMESTER.
 
 const SEMESTERS = [
@@ -90,7 +92,7 @@ const COURSES_BY_SEMESTER = {
     { code: "CS39202", name: "Database Management Systems Laboratory", faculty: "Abhijit Das, Pralay Mitra", ltp: "0-0-3", credits: 2, slot: "X", room: "" },
     { code: "CS47006", name: "Project- Part 2", faculty: "Partha Bhowmick, Saptarshi Ghosh", ltp: "0-0-9", credits: 6, slot: "", room: "" },
     { code: "CS57004", name: "Project- Part 2", faculty: "Krothapalli Sreenivasa Rao", ltp: "0-0-20", credits: 13, slot: "", room: "" },
-    { code: "CS59001", name: "Design Laboratory", faculty: "Krothapalli Sreenivasa Rao", ltp: "0-0-3", credits: 2, slot: "S22,S31,S33", room: "" },
+    { code: "CS59001", name: "Design Laboratory", faculty: "Krothapalli Sreenivasa Rao", ltp: "0-0-3", credits: 2, slot: "S22,S31,S33", room: "", locked: true },
     { code: "CS60002", name: "Distributed Systems", faculty: "Arobinda Gupta", ltp: "4-0-0", credits: 4, slot: "D41,D42,D43,D44", room: "" },
     { code: "CS60003", name: "High Performance in Computer Architecture", faculty: "Rajat Subhra Chakraborty", ltp: "4-0-0", credits: 4, slot: "U41,U42,U43,U44", room: "" },
     { code: "CS60004", name: "Hardware Security", faculty: "Shuvodip Maitra, Debdeep Mukhopadhyay", ltp: "3-0-0", credits: 3, slot: "G31,G32,G33", room: "" },
