@@ -129,6 +129,7 @@ const COURSES_BY_SEMESTER = {
     { code: "CS67022", name: "Project - 1", faculty: "Abir Das", ltp: "0-0-3", credits: 2, slot: "", room: "" },
     { code: "CS67024", name: "Project - 3", faculty: "Pralay Mitra", ltp: "0-0-0", credits: 20, slot: "", room: "" },
     { code: "CS69202", name: "Design Lab", faculty: "Mainack Mondal, Niloy Ganguly", ltp: "0-0-6", credits: 4, slot: "N,X41,X42,X43", room: "" },
+    { code: "CS60106", name: "Advanced Network Technologies", faculty: "Sushovan Das", ltp: "4-0-0", credits: 4, slot: "C41,C42,C43,C44", room: "" },
   ],
 };
 
