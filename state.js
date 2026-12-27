@@ -20,6 +20,7 @@ const Planner = (() => {
   ];
 
   let state = load();
+  reconcilePicks();
   applyLocked();
 
   // Not persisted — tracks a course mid-way through choosing which specific
@@ -40,6 +41,21 @@ const Planner = (() => {
       }
     } catch (e) { /* corrupt storage, start fresh */ }
     return { picks: { e1: null, e2: null, e3: null, ta: null }, taken: new Set(), flagged: new Set(), collapsed: new Set() };
+  }
+
+  // The course list can change between visits: move a saved pick to its
+  // course's new slot if that is still free, otherwise drop it.
+  function reconcilePicks() {
+    for (const { key } of PICK_SLOTS) {
+      const pick = state.picks[key];
+      if (!pick) continue;
+      const course = COURSES.find(c => c.code === pick.code);
+      const options = course ? slotOptions(course.slot) : [];
+      if (options.includes(pick.letter)) continue;
+      const used = usedLettersExcluding(key);
+      const letter = options.find(l => !used.has(l));
+      state.picks[key] = letter ? { code: pick.code, letter } : null;
+    }
   }
 
   function isLocked(code) {
